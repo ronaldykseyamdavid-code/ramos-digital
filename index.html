@@ -23,6 +23,20 @@
       --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
+    body.light-mode {
+      --bg-top: #dce6ef;
+      --bg-bottom: #eef3f7;
+      --surface: rgba(255, 255, 255, 0.88);
+      --inner-surface: rgba(240, 245, 250, 0.88);
+      --text: #15202b;
+      --muted: #4b5c6d;
+      --accent: #2c6282;
+      --accent-hover: #214d67;
+      --calm-green: #2c7a5b;
+      --border: rgba(21, 32, 43, 0.14);
+      --bracket: #2c6282;
+    }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
@@ -111,14 +125,14 @@
       font-size: 14px;
     }
 
-    .brand { font-size: 20px; font-weight: 800; color: #ffffff; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--text); }
     .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .rate-badge {
       font-size: 12.5px;
       color: var(--calm-green);
-      background: rgba(127, 179, 156, 0.12);
-      border: 1px solid rgba(127, 179, 156, 0.3);
+      background: rgba(127, 179, 156, 0.14);
+      border: 1px solid rgba(127, 179, 156, 0.34);
       padding: 5px 13px;
       border-radius: 999px;
       font-weight: 600;
@@ -126,20 +140,20 @@
 
     .tg-link {
       font-size: 12.5px;
-      color: #dcebf5;
+      color: var(--text);
       text-decoration: none;
-      background: rgba(74, 124, 155, 0.18);
+      background: rgba(74, 124, 155, 0.2);
       border: 1px solid rgba(139, 180, 207, 0.35);
       padding: 5px 13px;
       border-radius: 999px;
       font-weight: 600;
     }
 
-    .tg-link:hover { background: rgba(74, 124, 155, 0.3); }
+    .tg-link:hover { background: rgba(74, 124, 155, 0.32); }
 
     .verse-banner {
       background: var(--inner-surface);
-      border: 1px solid rgba(139, 180, 207, 0.24);
+      border: 1px solid rgba(139, 180, 207, 0.28);
       border-radius: 18px;
       padding: 16px 18px;
       display: flex;
@@ -153,19 +167,19 @@
       justify-content: space-between;
       font-size: 12px;
       font-weight: 700;
-      color: #a9c6d9;
+      color: var(--bracket);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
 
     .verse-ref { color: var(--calm-green); }
-    .verse-text { margin: 0; font-size: 14.5px; color: #e6edf5; }
+    .verse-text { margin: 0; font-size: 14.5px; color: var(--text); }
 
     .product-tag {
       display: inline-block;
       font-size: 12px;
       font-weight: 700;
-      color: #a9c6d9;
+      color: var(--bracket);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       margin-bottom: 6px;
@@ -175,23 +189,23 @@
       margin: 0 0 12px;
       font-size: clamp(27px, 4.8vw, 42px);
       line-height: 1.15;
-      color: #f8fafc;
+      color: var(--text);
     }
 
-    h2 { margin: 0; font-size: clamp(21px, 3.6vw, 27px); color: #f8fafc; }
+    h2 { margin: 0; font-size: clamp(21px, 3.6vw, 27px); color: var(--text); }
     .subtitle { margin: 0; color: var(--muted); font-size: 15.8px; max-width: 760px; }
 
     .hero-offer {
       padding: 20px;
       border-radius: 18px;
       background: var(--inner-surface);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
 
-    .price { font-size: 32px; font-weight: 800; color: #ffffff; }
+    .price { font-size: 32px; font-weight: 800; color: var(--text); }
     .price-sub { display: block; font-size: 13.8px; color: var(--muted); margin-top: 4px; }
 
     .btn {
@@ -211,9 +225,9 @@
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-secondary {
-      border: 1px solid rgba(139, 180, 207, 0.35);
-      background: rgba(74, 124, 155, 0.15);
-      color: #e2e8f0;
+      border: 1px solid rgba(139, 180, 207, 0.38);
+      background: rgba(74, 124, 155, 0.16);
+      color: var(--text);
       border-radius: 999px;
       padding: 11px 18px;
       font-family: var(--font-body);
@@ -225,7 +239,7 @@
     .drawer-bar {
       border-radius: 18px;
       background: var(--inner-surface);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border);
       overflow: hidden;
     }
 
@@ -233,7 +247,7 @@
       width: 100%;
       border: 0;
       background: transparent;
-      color: #f1f5f9;
+      color: var(--text);
       padding: 16px 20px;
       display: flex;
       align-items: center;
@@ -269,25 +283,25 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-top: 1px solid var(--border);
     }
 
-    .drawer-greeting { margin: 12px 0 0; font-size: 13.8px; color: #a9c6d9; font-weight: 600; }
+    .drawer-greeting { margin: 12px 0 0; font-size: 13.8px; color: var(--bracket); font-weight: 600; }
 
     .info-mini {
-      background: rgba(21, 29, 40, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 16px;
       font-size: 14px;
-      color: #dde4ec;
+      color: var(--text);
     }
 
-    .info-mini strong { display: block; color: #ffffff; margin-bottom: 4px; }
+    .info-mini strong { display: block; margin-bottom: 4px; }
 
     .calc-box {
-      background: rgba(21, 29, 40, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
       display: flex;
@@ -306,9 +320,9 @@
     }
 
     .refresh-btn {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.04);
-      color: #e2e8f0;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
       border-radius: 999px;
       padding: 6px 12px;
       font-family: var(--font-body);
@@ -323,9 +337,9 @@
       width: 38px;
       height: 38px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.03);
-      color: #e2e8f0;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
       font-family: var(--font-body);
       font-size: 14px;
       font-weight: 600;
@@ -345,10 +359,10 @@
       gap: 10px;
       flex-wrap: wrap;
       padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid var(--border);
     }
 
-    .calc-usd { font-size: 22px; font-weight: 800; color: #ffffff; }
+    .calc-usd { font-size: 22px; font-weight: 800; color: var(--text); }
     .calc-bs { font-size: 15.5px; font-weight: 700; color: var(--calm-green); }
     .rate-status { font-size: 12.5px; color: var(--muted); }
 
@@ -357,9 +371,9 @@
     .intent-chip {
       width: 100%;
       text-align: left;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.03);
-      color: #e2e8f0;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
       border-radius: 12px;
       padding: 11px 14px;
       font-family: var(--font-body);
@@ -376,7 +390,7 @@
 
     .service-box {
       background: var(--inner-surface);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 20px;
       display: flex;
@@ -384,11 +398,11 @@
       gap: 8px;
     }
 
-    .service-price { font-size: 24px; font-weight: 800; color: #ffffff; }
+    .service-price { font-size: 24px; font-weight: 800; color: var(--text); }
     .service-box p { margin: 0; font-size: 14px; color: var(--muted); }
     .service-note { font-size: 12.5px; color: var(--calm-green); }
 
-    .payment-section { border-color: rgba(139, 180, 207, 0.35); }
+    .payment-section { border-color: rgba(139, 180, 207, 0.38); }
     .payment-section.highlight {
       border-color: var(--calm-green);
       box-shadow: 0 0 0 2px rgba(127, 179, 156, 0.25), 0 20px 50px rgba(0, 0, 0, 0.34);
@@ -396,7 +410,7 @@
 
     .pm-card {
       background: var(--inner-surface);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
       display: flex;
@@ -412,13 +426,14 @@
     .field-group { display: flex; flex-direction: column; gap: 14px; }
     .field-group label { display: block; margin-bottom: 6px; font-size: 13.5px; color: var(--muted); }
 
-    .field-group input {
+    .field-group input,
+    .field-group select {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(13, 18, 26, 0.85);
-      color: #f8fafc;
+      border: 1px solid var(--border);
+      background: var(--inner-surface);
+      color: var(--text);
       font-family: var(--font-body);
       font-size: 14.5px;
     }
@@ -431,7 +446,7 @@
       max-width: 240px;
       max-height: 160px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--border);
     }
 
     .preview-status { font-size: 13.8px; color: var(--calm-green); min-height: 20px; }
@@ -439,8 +454,8 @@
     .transparency-note {
       padding: 14px 16px;
       border-radius: 14px;
-      background: rgba(13, 18, 26, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--inner-surface);
+      border: 1px solid var(--border);
       font-size: 13.5px;
       color: var(--muted);
     }
@@ -465,7 +480,7 @@
       width: 100%;
       background: transparent;
       border: 0;
-      color: #f1f5f9;
+      color: var(--text);
       padding: 21px 22px;
       display: flex;
       align-items: center;
@@ -533,10 +548,10 @@
 
     .qa-content {
       background: var(--inner-surface);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px 18px;
-      color: #dde4ec;
+      color: var(--text);
       font-size: 14.6px;
     }
 
@@ -550,9 +565,9 @@
       right: 18px;
       bottom: 18px;
       z-index: 15;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(21, 29, 40, 0.88);
-      color: #e2e8f0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       border-radius: 999px;
       padding: 10px 15px;
       font-family: var(--font-body);
@@ -614,7 +629,7 @@
         <span class="product-tag">Producto digital · Guía práctica en PDF</span>
         <h1>Crea y vende tu primer PDF con IA y ten tu entrega lista al correo</h1>
         <p class="subtitle">
-          Estructura clara, Pago Móvil verificado con comprobante obligatorio y entrega al correo en jornada de 7:00 a. m. a 7:00 p. m.
+          Estructura clara, Pago Móvil verificado con comprobante obligatorio y envío directo por WhatsApp en jornada de 7:00 a. m. a 7:00 p. m.
         </p>
       </div>
 
@@ -638,7 +653,7 @@
 
               <div class="info-mini">
                 <strong>Antes vs. con la guía</strong>
-                Pasas de tener ideas sueltas a contar con una estructura clara, ejemplos prácticos y un flujo ordenado de cobro y envío al correo.
+                Pasas de tener ideas sueltas a contar con una estructura clara, ejemplos prácticos y un flujo ordenado de cobro y entrega.
               </div>
 
               <div class="calc-box">
@@ -665,7 +680,7 @@
               <div class="intent-chips">
                 <button class="intent-chip" type="button" data-target="sec-que-trae">Ver qué trae el PDF por dentro</button>
                 <button class="intent-chip" type="button" data-target="sec-para-quien">Ver para quién sí es y para quién no es</button>
-                <button class="intent-chip" type="button" data-target="sec-como-funciona">Ver cómo funciona la entrega al correo</button>
+                <button class="intent-chip" type="button" data-target="sec-como-funciona">Ver cómo funciona la entrega</button>
               </div>
             </div>
           </div>
@@ -682,7 +697,7 @@
         <div class="service-box">
           <span class="product-tag">Página web</span>
           <span class="service-price">$50</span>
-          <p>Landing limpia, secciones clave, formulario/registro a Google Sheets y despliegue en hosting gratuito.</p>
+          <p>Landing limpia, secciones clave, formulario/registro y despliegue en hosting gratuito.</p>
           <span class="service-note">50% anticipo · Alcance por escrito</span>
         </div>
         <div class="service-box">
@@ -702,9 +717,9 @@
 
       <div class="pm-card">
         <div class="pm-rows">
-          <div>Banco: <strong>Bancamiga</strong></div>
+          <div>Banco: <strong>Bancamiga (0172)</strong></div>
           <div>Teléfono: <strong>0416-1509914</strong></div>
-          <div>Cédula: <strong>33.535.222</strong></div>
+          <div>Cédula: <strong>V-33.535.222</strong></div>
           <div>Monto por PDF: <strong>$5 a tasa BCV</strong> (<span id="pm-bs">Bs 4.698,78</span>)</div>
         </div>
         <div class="copy-row">
@@ -731,13 +746,13 @@
           <label for="codigo-referido">Código de referido (opcional · validación manual)</label>
           <input id="codigo-referido" type="text" placeholder="Ej. REF-JOTTA" />
         </div>
-        <button class="btn" type="submit" id="btn-enviar-pedido">Registrar pedido para verificación</button>
+        <button class="btn" type="submit" id="btn-enviar-pedido">Enviar enlace a mi WhatsApp</button>
       </form>
 
       <div class="preview-status" id="preview-status" aria-live="polite"></div>
 
       <div class="transparency-note">
-        <strong>Verificación real:</strong> el comprobante es obligatorio para registrar el pedido como <strong>PENDIENTE</strong>. La confirmación de Pago Móvil se revisa en jornada de <strong>7:00 a. m. a 7:00 p. m.</strong> antes de liberar el PDF.
+        <strong>Verificación real:</strong> el comprobante es obligatorio antes de abrir el chat de WhatsApp. Recuerda adjuntar el capture en la conversación y tu pago se revisa en jornada de <strong>7:00 a. m. a 7:00 p. m.</strong>
       </div>
     </section>
 
@@ -773,7 +788,7 @@
                   <li>Cómo elegir un tema claro y útil que la gente entienda de entrada.</li>
                   <li>Cómo usar la IA para estructurar y redactar con naturalidad.</li>
                   <li>Cómo presentar tu oferta en una página limpia y honesta.</li>
-                  <li>Cómo organizar el cobro y la entrega al correo al confirmarse el pago.</li>
+                  <li>Cómo organizar el cobro y la entrega al confirmarse el pago.</li>
                 </ul>
                 <p><strong>Extra incluido:</strong> base de estructura para tu PDF, ejemplos para pedirle a la IA y lista de revisión previa.</p>
               </div>
@@ -792,7 +807,7 @@
             <div class="qa-brace-wrap">
               <div class="brace" aria-hidden="true"><span></span></div>
               <div class="qa-content">
-                <p>Una guía práctica, directa y humana para que armes tu primer PDF con apoyo de la IA, lo presentes en una página sencilla y dejes lista la entrega por correo al confirmarse el pago.</p>
+                <p>Una guía práctica, directa y humana para que armes tu primer PDF con apoyo de la IA, lo presentes en una página sencilla y dejes lista la entrega al confirmarse el pago.</p>
               </div>
             </div>
           </div>
@@ -844,7 +859,7 @@
             <div class="qa-brace-wrap">
               <div class="brace" aria-hidden="true"><span></span></div>
               <div class="qa-content">
-                <p>Eliges un tema claro, usas la IA para ordenar y redactar con tus propias palabras, armas una página limpia y conectas el flujo para que el correo salga al aprobarse el pago.</p>
+                <p>Eliges un tema claro, usas la IA para ordenar y redactar con tus propias palabras, armas una página limpia y envías tu comprobante para recibir el PDF.</p>
               </div>
             </div>
           </div>
@@ -861,7 +876,7 @@
             <div class="qa-brace-wrap">
               <div class="brace" aria-hidden="true"><span></span></div>
               <div class="qa-content">
-                <p>Realizas tu pago de $5 a tasa BCV, escribes bien tu correo y, en cuanto el pago queda confirmado, te llega el correo con tu PDF. Si hubo algún error con el correo, se revisa y se corrige con trato claro.</p>
+                <p>Realizas tu pago de $5 a tasa BCV, adjuntas tu comprobante, abres el chat de WhatsApp y, en cuanto el pago queda confirmado, te llega tu PDF.</p>
               </div>
             </div>
           </div>
@@ -878,7 +893,7 @@
             <div class="qa-brace-wrap">
               <div class="brace" aria-hidden="true"><span></span></div>
               <div class="qa-content">
-                <p>La página está disponible las 24 horas. La jornada activa de verificación y confirmación de pagos es de <strong>7:00 a. m. a 7:00 p. m.</strong>; al confirmarse el pago, se envía al correo.</p>
+                <p>La página está disponible las 24 horas. La jornada activa de verificación y confirmación de pagos es de <strong>7:00 a. m. a 7:00 p. m.</strong></p>
               </div>
             </div>
           </div>
@@ -890,14 +905,20 @@
   <button class="back-top" type="button" id="back-top" aria-label="Volver arriba">↑ Arriba</button>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvTV1_FT-bPJCzitYdmoZBcwrjTtwaBOhukpKjk1B_D5KHWs23zYFFaAU5LJhFe8ikQw/exec";
+    const WHATSAPP_NUMERO = "584161509914";
     const MAX_FILE_BYTES = 5 * 1024 * 1024;
 
+    function aplicarTemaHorario() {
+      const hora = new Date().getHours();
+      document.body.classList.toggle("light-mode", hora >= 8 && hora < 18);
+    }
+    aplicarTemaHorario();
+
     const saludoEl = document.getElementById("saludo-hora");
-    const hora = new Date().getHours();
+    const horaActual = new Date().getHours();
     let saludoTexto = "Buenas noches · Qué bueno que pases por Ramos Digital.";
-    if (hora >= 5 && hora < 12) saludoTexto = "¡Buenos días! Qué bueno empezar con calma en Ramos Digital.";
-    else if (hora >= 12 && hora < 19) saludoTexto = "¡Buenas tardes! Revisa con tranquilidad cómo funciona Ramos Digital.";
+    if (horaActual >= 5 && horaActual < 12) saludoTexto = "¡Buenos días! Qué bueno empezar con calma en Ramos Digital.";
+    else if (horaActual >= 12 && horaActual < 19) saludoTexto = "¡Buenas tardes! Revisa con tranquilidad cómo funciona Ramos Digital.";
     saludoEl.textContent = saludoTexto;
 
     const VERSICULOS_HORA = [
@@ -1002,6 +1023,11 @@
     document.getElementById("btn-actualizar-tasa").addEventListener("click", () => consultarTasaBCV(true));
     renderizarPrecios();
     consultarTasaBCV(false);
+    setInterval(() => {
+      aplicarTemaHorario();
+      actualizarVersiculoPorHora();
+      consultarTasaBCV(false);
+    }, 5 * 60 * 1000);
 
     document.getElementById("btn-ir-pago").addEventListener("click", () => {
       const sec = document.getElementById("seccion-pago-movil");
@@ -1012,7 +1038,7 @@
 
     document.getElementById("btn-copiar-pm").addEventListener("click", async () => {
       const montoActual = formatearBs(5 * tasaActual);
-      const texto = `BANCO: BANCAMIGA\nCEDULA:33.535.222\nTELEFONO: 0416-1509914\nMONTO: ${montoActual}`;
+      const texto = `BANCO: BANCAMIGA (0172)\nCEDULA: V-33.535.222\nTELEFONO: 0416-1509914\nMONTO: ${montoActual}`;
       const feedback = document.getElementById("copy-feedback");
       try {
         await navigator.clipboard.writeText(texto);
@@ -1068,10 +1094,9 @@
     });
 
     const formPedido = document.getElementById("form-pedido");
-    const btnEnviar = document.getElementById("btn-enviar-pedido");
     const previewStatus = document.getElementById("preview-status");
 
-    formPedido.addEventListener("submit", async (e) => {
+    formPedido.addEventListener("submit", (e) => {
       e.preventDefault();
       const correo = document.getElementById("correo-comprador").value.trim();
       const ref = document.getElementById("ref-comprobante").value.trim();
@@ -1086,39 +1111,23 @@
         return;
       }
       if (!archivoValido) {
-        previewStatus.textContent = "El comprobante o capture de pago es obligatorio para registrar el pedido.";
+        previewStatus.textContent = "El comprobante o capture de pago es obligatorio para continuar.";
         return;
       }
 
-      btnEnviar.disabled = true;
-      previewStatus.textContent = "Registrando tu pedido con comprobante...";
+      const montoActual = formatearBs(cantidadGuias * 5 * tasaActual);
+      const mensaje = [
+        "Hola Ramos Digital, envío mi comprobante de Pago Móvil:",
+        `• Correo: ${correo}`,
+        `• Guías: ${cantidadGuias} ($${cantidadGuias * 5} · ${montoActual})`,
+        `• Referencia: ${ref}`,
+        `• Comprobante seleccionado: ${archivoValido.name}`,
+        `• Referido: ${referido || "Ninguno"}`
+      ].join("\n");
 
-      try {
-        await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            correo,
-            referencia: ref,
-            referido: referido || "Ninguno",
-            montoBs: formatearBs(5 * tasaActual),
-            nombreArchivo: archivoValido.name,
-            tipoArchivo: archivoValido.type
-          })
-        });
-        previewStatus.textContent =
-          `Pedido registrado como PENDIENTE para ${correo} (Ref: ${ref}, Comprobante: ${archivoValido.name}` +
-          (referido ? `, Referido: ${referido}` : "") +
-          `). Recibirás el PDF al confirmarse el pago.`;
-        formPedido.reset();
-        filePreview.innerHTML = "";
-        archivoValido = null;
-      } catch (err) {
-        previewStatus.textContent = "No se pudo registrar el pedido. Intenta de nuevo.";
-      } finally {
-        btnEnviar.disabled = false;
-      }
+      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+      previewStatus.textContent = "Abriendo WhatsApp con tu mensaje listo. Adjunta el comprobante en el chat.";
+      window.open(url, "_blank", "noopener,noreferrer");
     });
 
     const scrollFill = document.getElementById("scroll-fill");
