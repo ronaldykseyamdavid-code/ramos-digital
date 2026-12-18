@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ramos Digital · Crea y vende tu primer PDF con IA</title>
+  <title>Ramos Digital · Guías PDF, Webs y Apps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,8 +11,8 @@
     :root {
       --bg-top: #16202c;
       --bg-bottom: #0d1218;
-      --surface: rgba(21, 29, 40, 0.78);
-      --inner-surface: rgba(13, 18, 26, 0.6);
+      --surface: rgba(21, 29, 40, 0.82);
+      --inner-surface: rgba(13, 18, 26, 0.65);
       --text: #eef2f6;
       --muted: #b3beca;
       --accent: #4a7c9b;
@@ -23,13 +23,8 @@
       --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -57,7 +52,6 @@
       transition: width 0.12s ease-out;
     }
 
-    /* Logo de fondo detrás de todo el contenido */
     .bg-watermark {
       position: fixed;
       inset: 0;
@@ -66,13 +60,10 @@
       justify-content: center;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.09;
+      opacity: 0.08;
     }
 
-    .bg-watermark svg {
-      width: min(680px, 90vw);
-      height: auto;
-    }
+    .bg-watermark svg { width: min(680px, 90vw); height: auto; }
 
     .container {
       position: relative;
@@ -90,7 +81,7 @@
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 32px 26px;
-      margin-bottom: 44px;
+      margin-bottom: 40px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
       display: flex;
       flex-direction: column;
@@ -105,11 +96,7 @@
       flex-wrap: wrap;
     }
 
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
+    .brand-box { display: flex; align-items: center; gap: 11px; }
 
     .brand-badge {
       width: 36px;
@@ -122,15 +109,10 @@
       color: #ffffff;
       font-weight: 800;
       font-size: 14px;
-      letter-spacing: -0.03em;
     }
 
-    .brand {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
+    .brand { font-size: 20px; font-weight: 800; color: #ffffff; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .rate-badge {
       font-size: 12.5px;
@@ -142,7 +124,19 @@
       font-weight: 600;
     }
 
-    /* Bloque de versículo automático cada hora al inicio */
+    .tg-link {
+      font-size: 12.5px;
+      color: #dcebf5;
+      text-decoration: none;
+      background: rgba(74, 124, 155, 0.18);
+      border: 1px solid rgba(139, 180, 207, 0.35);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .tg-link:hover { background: rgba(74, 124, 155, 0.3); }
+
     .verse-banner {
       background: var(--inner-surface);
       border: 1px solid rgba(139, 180, 207, 0.24);
@@ -157,8 +151,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
       font-size: 12px;
       font-weight: 700;
       color: #a9c6d9;
@@ -166,16 +158,8 @@
       letter-spacing: 0.04em;
     }
 
-    .verse-ref {
-      color: var(--calm-green);
-    }
-
-    .verse-text {
-      margin: 0;
-      font-size: 14.5px;
-      color: #e6edf5;
-      line-height: 1.58;
-    }
+    .verse-ref { color: var(--calm-green); }
+    .verse-text { margin: 0; font-size: 14.5px; color: #e6edf5; }
 
     .product-tag {
       display: inline-block;
@@ -191,27 +175,11 @@
       margin: 0 0 12px;
       font-size: clamp(27px, 4.8vw, 42px);
       line-height: 1.15;
-      letter-spacing: -0.025em;
       color: #f8fafc;
     }
 
-    h2 {
-      margin: 0;
-      font-size: clamp(21px, 3.6vw, 27px);
-      line-height: 1.25;
-      color: #f8fafc;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 15.8px;
-      max-width: 760px;
-    }
-
-    .subtitle strong {
-      color: #f8fafc;
-    }
+    h2 { margin: 0; font-size: clamp(21px, 3.6vw, 27px); color: #f8fafc; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 15.8px; max-width: 760px; }
 
     .hero-offer {
       padding: 20px;
@@ -223,19 +191,8 @@
       gap: 16px;
     }
 
-    .price {
-      font-size: 32px;
-      font-weight: 800;
-      line-height: 1.1;
-      color: #ffffff;
-    }
-
-    .price-sub {
-      display: block;
-      font-size: 13.8px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .price { font-size: 32px; font-weight: 800; color: #ffffff; }
+    .price-sub { display: block; font-size: 13.8px; color: var(--muted); margin-top: 4px; }
 
     .btn {
       width: 100%;
@@ -248,17 +205,10 @@
       font-size: 15.8px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(74, 124, 155, 0.25);
-      transition: background 0.18s ease, transform 0.1s ease;
     }
 
-    .btn:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn:active {
-      transform: scale(0.99);
-    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-secondary {
       border: 1px solid rgba(139, 180, 207, 0.35);
@@ -270,12 +220,6 @@
       font-size: 13.8px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(74, 124, 155, 0.28);
-      border-color: rgba(139, 180, 207, 0.55);
     }
 
     .drawer-bar {
@@ -302,21 +246,14 @@
       cursor: pointer;
     }
 
-    .drawer-trigger:hover {
-      background: rgba(255, 255, 255, 0.025);
-    }
-
     .drawer-icon {
       color: var(--bracket);
       font-size: 20px;
       font-weight: 600;
       transition: transform 0.22s ease;
-      flex: none;
     }
 
-    .drawer-bar.open .drawer-icon {
-      transform: rotate(45deg);
-    }
+    .drawer-bar.open .drawer-icon { transform: rotate(45deg); }
 
     .drawer-collapse {
       display: grid;
@@ -324,13 +261,8 @@
       transition: grid-template-rows 0.28s ease;
     }
 
-    .drawer-bar.open .drawer-collapse {
-      grid-template-rows: 1fr;
-    }
-
-    .drawer-inner {
-      overflow: hidden;
-    }
+    .drawer-bar.open .drawer-collapse { grid-template-rows: 1fr; }
+    .drawer-inner { overflow: hidden; }
 
     .drawer-body {
       padding: 4px 20px 20px;
@@ -340,12 +272,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
 
-    .drawer-greeting {
-      margin: 12px 0 0;
-      font-size: 13.8px;
-      color: #a9c6d9;
-      font-weight: 600;
-    }
+    .drawer-greeting { margin: 12px 0 0; font-size: 13.8px; color: #a9c6d9; font-weight: 600; }
 
     .info-mini {
       background: rgba(21, 29, 40, 0.65);
@@ -356,35 +283,7 @@
       color: #dde4ec;
     }
 
-    .info-mini strong {
-      display: block;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .intent-chips {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .intent-chip {
-      width: 100%;
-      text-align: left;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.03);
-      color: #e2e8f0;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-family: var(--font-body);
-      font-size: 13.8px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-
-    .intent-chip:hover {
-      background: rgba(139, 180, 207, 0.14);
-    }
+    .info-mini strong { display: block; color: #ffffff; margin-bottom: 4px; }
 
     .calc-box {
       background: rgba(21, 29, 40, 0.65);
@@ -418,11 +317,7 @@
       cursor: pointer;
     }
 
-    .calc-steps {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .calc-steps { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .calc-step {
       width: 38px;
@@ -453,100 +348,47 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .calc-usd {
-      font-size: 22px;
-      font-weight: 800;
-      color: #ffffff;
-    }
+    .calc-usd { font-size: 22px; font-weight: 800; color: #ffffff; }
+    .calc-bs { font-size: 15.5px; font-weight: 700; color: var(--calm-green); }
+    .rate-status { font-size: 12.5px; color: var(--muted); }
 
-    .calc-bs {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--calm-green);
-    }
+    .intent-chips { display: flex; flex-direction: column; gap: 9px; }
 
-    .rate-status {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .timeline-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .timeline-step {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 14px;
-      align-items: start;
-      background: var(--inner-surface);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .step-num {
-      width: 44px;
-      height: 44px;
+    .intent-chip {
+      width: 100%;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e2e8f0;
       border-radius: 12px;
-      background: rgba(74, 124, 155, 0.2);
-      border: 1px solid rgba(139, 180, 207, 0.35);
-      color: #a9c6d9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-    }
-
-    .timeline-step strong {
-      display: block;
-      font-size: 15px;
-      color: #f8fafc;
-      margin-bottom: 3px;
-    }
-
-    .timeline-step span {
-      display: block;
-      font-size: 13.8px;
-      color: var(--muted);
-    }
-
-    .sample-box {
-      background: var(--inner-surface);
-      border: 1px solid rgba(127, 179, 156, 0.24);
-      border-radius: 18px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .sample-flow {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .sample-node {
       padding: 11px 14px;
-      border-radius: 12px;
-      background: rgba(21, 29, 40, 0.72);
-      border-left: 3px solid var(--calm-green);
+      font-family: var(--font-body);
       font-size: 13.8px;
-      color: #dde4ec;
+      font-weight: 500;
+      cursor: pointer;
     }
 
-    .sample-node strong {
-      color: #ffffff;
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
 
-    .payment-section {
-      border-color: rgba(139, 180, 207, 0.35);
+    .service-box {
+      background: var(--inner-surface);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
+    .service-price { font-size: 24px; font-weight: 800; color: #ffffff; }
+    .service-box p { margin: 0; font-size: 14px; color: var(--muted); }
+    .service-note { font-size: 12.5px; color: var(--calm-green); }
+
+    .payment-section { border-color: rgba(139, 180, 207, 0.35); }
     .payment-section.highlight {
       border-color: var(--calm-green);
       box-shadow: 0 0 0 2px rgba(127, 179, 156, 0.25), 0 20px 50px rgba(0, 0, 0, 0.34);
@@ -563,38 +405,12 @@
       font-size: 14.5px;
     }
 
-    .pm-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .pm-rows { display: flex; flex-direction: column; gap: 5px; }
+    .copy-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 6px; }
+    .copy-feedback { font-size: 13px; color: var(--calm-green); font-weight: 600; }
 
-    .copy-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-top: 6px;
-    }
-
-    .copy-feedback {
-      font-size: 13px;
-      color: var(--calm-green);
-      font-weight: 600;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .field-group label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
+    .field-group { display: flex; flex-direction: column; gap: 14px; }
+    .field-group label { display: block; margin-bottom: 6px; font-size: 13.5px; color: var(--muted); }
 
     .field-group input {
       width: 100%;
@@ -607,19 +423,18 @@
       font-size: 14.5px;
     }
 
-    .status-pill-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(127, 179, 156, 0.08);
-      border: 1px solid rgba(127, 179, 156, 0.24);
-      font-size: 13px;
-      color: #dcebe4;
+    .file-preview { margin-top: 8px; font-size: 13px; color: var(--calm-green); }
+
+    .file-preview img {
+      display: block;
+      margin-top: 8px;
+      max-width: 240px;
+      max-height: 160px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
+
+    .preview-status { font-size: 13.8px; color: var(--calm-green); min-height: 20px; }
 
     .transparency-note {
       padding: 14px 16px;
@@ -630,21 +445,7 @@
       color: var(--muted);
     }
 
-    .transparency-note strong {
-      color: #e2e8f0;
-    }
-
-    .preview-status {
-      font-size: 13.8px;
-      color: var(--calm-green);
-      min-height: 20px;
-    }
-
-    .qa-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-    }
+    .qa-stack { display: flex; flex-direction: column; gap: 32px; }
 
     .qa-section {
       width: min(640px, 100%);
@@ -655,21 +456,10 @@
       border: 1px solid var(--border);
       overflow: hidden;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .qa-section.align-right {
-      align-self: flex-end;
-    }
-
-    .qa-section.align-left {
-      align-self: flex-start;
-    }
-
-    .qa-section.open {
-      border-color: rgba(139, 180, 207, 0.45);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
-    }
+    .qa-section.align-right { align-self: flex-end; }
+    .qa-section.align-left { align-self: flex-start; }
 
     .qa-trigger {
       width: 100%;
@@ -684,13 +474,8 @@
       font-family: var(--font-body);
       font-size: 16.2px;
       font-weight: 500;
-      letter-spacing: 0.005em;
       text-align: left;
       cursor: pointer;
-    }
-
-    .qa-trigger:hover {
-      background: rgba(255, 255, 255, 0.02);
     }
 
     .qa-sign {
@@ -699,12 +484,9 @@
       font-weight: 500;
       line-height: 1;
       transition: transform 0.2s ease;
-      flex: none;
     }
 
-    .qa-section.open .qa-sign {
-      transform: rotate(45deg);
-    }
+    .qa-section.open .qa-sign { transform: rotate(45deg); }
 
     .qa-collapse {
       display: grid;
@@ -712,13 +494,8 @@
       transition: grid-template-rows 0.28s ease;
     }
 
-    .qa-section.open .qa-collapse {
-      grid-template-rows: 1fr;
-    }
-
-    .qa-inner {
-      overflow: hidden;
-    }
+    .qa-section.open .qa-collapse { grid-template-rows: 1fr; }
+    .qa-inner { overflow: hidden; }
 
     .qa-brace-wrap {
       display: grid;
@@ -728,11 +505,7 @@
       padding: 2px 22px 22px 18px;
     }
 
-    .brace {
-      position: relative;
-      width: 20px;
-      min-height: 100%;
-    }
+    .brace { position: relative; width: 20px; min-height: 100%; }
 
     .brace::before,
     .brace::after {
@@ -744,17 +517,8 @@
       border-left: 2px solid var(--bracket);
     }
 
-    .brace::before {
-      top: 0;
-      border-top: 2px solid var(--bracket);
-      border-top-left-radius: 10px;
-    }
-
-    .brace::after {
-      bottom: 0;
-      border-bottom: 2px solid var(--bracket);
-      border-bottom-left-radius: 10px;
-    }
+    .brace::before { top: 0; border-top: 2px solid var(--bracket); border-top-left-radius: 10px; }
+    .brace::after { bottom: 0; border-bottom: 2px solid var(--bracket); border-bottom-left-radius: 10px; }
 
     .brace span {
       position: absolute;
@@ -773,28 +537,13 @@
       border-radius: 14px;
       padding: 16px 18px;
       color: #dde4ec;
-      font-family: var(--font-body);
       font-size: 14.6px;
-      font-weight: 400;
-      letter-spacing: 0.005em;
     }
 
-    .qa-content p {
-      margin: 0 0 10px;
-    }
-
-    .qa-content p:last-child {
-      margin: 0;
-    }
-
-    .qa-content ul {
-      margin: 6px 0 10px;
-      padding-left: 18px;
-    }
-
-    .qa-content li {
-      margin-bottom: 6px;
-    }
+    .qa-content p { margin: 0 0 10px; }
+    .qa-content p:last-child { margin: 0; }
+    .qa-content ul { margin: 6px 0 10px; padding-left: 18px; }
+    .qa-content li { margin-bottom: 6px; }
 
     .back-top {
       position: fixed;
@@ -803,7 +552,6 @@
       z-index: 15;
       border: 1px solid rgba(255, 255, 255, 0.16);
       background: rgba(21, 29, 40, 0.88);
-      backdrop-filter: blur(8px);
       color: #e2e8f0;
       border-radius: 999px;
       padding: 10px 15px;
@@ -813,26 +561,16 @@
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(8px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s ease;
     }
 
-    .back-top.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
 
     @media (max-width: 720px) {
       .qa-section.align-right,
-      .qa-section.align-left {
-        align-self: stretch;
-      }
-
+      .qa-section.align-left { align-self: stretch; }
       .intro-card,
-      .section-card {
-        padding: 24px 18px;
-      }
+      .section-card { padding: 24px 18px; }
     }
   </style>
 </head>
@@ -841,29 +579,27 @@
     <div class="scroll-fill" id="scroll-fill"></div>
   </div>
 
-  <!-- Logo de fondo detrás de todo el contenido -->
   <div class="bg-watermark" aria-hidden="true">
     <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
       <rect x="18" y="18" width="104" height="104" rx="26" stroke="#a9c6d9" stroke-width="6" />
-      <path d="M44 92V48H65C73 48 78 52 78 59C78 65 74 69 68 70L79 92H69L60 72H53V92H44ZM53 65H64C68 65 70 63 70 59C70 56 68 54 64 54H53V65Z" fill="#a9c6d9" />
-      <path d="M88 92L98 48H106L116 92H107L105 83H99L97 92H88ZM100 76H104L102 60L100 76Z" fill="#7fb39c" />
       <text x="140" y="66" fill="#d8e1ea" font-family="system-ui, sans-serif" font-size="30" font-weight="800">RAMOS</text>
       <text x="140" y="98" fill="#a9c6d9" font-family="system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="4">DIGITAL</text>
     </svg>
   </div>
 
   <main class="container" id="inicio">
-    <!-- 1. Portada principal con versículo automático cada hora -->
     <header class="intro-card">
       <div class="topbar">
         <div class="brand-box">
           <div class="brand-badge" aria-hidden="true">RD</div>
           <span class="brand">Ramos Digital</span>
         </div>
-        <span class="rate-badge" id="topbar-tasa">BCV: Bs 939,76 / $</span>
+        <div class="topbar-actions">
+          <span class="rate-badge" id="topbar-tasa">BCV: Bs 939,76 / $</span>
+          <a class="tg-link" href="https://t.me/ramosdiital_ve" target="_blank" rel="noopener noreferrer">Canal Telegram</a>
+        </div>
       </div>
 
-      <!-- Versículo bíblico automático que cambia cada hora -->
       <div class="verse-banner" aria-live="polite">
         <div class="verse-top">
           <span>Palabra de la hora</span>
@@ -878,8 +614,7 @@
         <span class="product-tag">Producto digital · Guía práctica en PDF</span>
         <h1>Crea y vende tu primer PDF con IA y ten tu entrega lista al correo</h1>
         <p class="subtitle">
-          Aprende paso a paso cómo estructurar tu guía con IA, presentarla con claridad y dejar
-          ordenada la confirmación y envío al correo.
+          Estructura clara, Pago Móvil verificado con comprobante obligatorio y entrega al correo en jornada de 7:00 a. m. a 7:00 p. m.
         </p>
       </div>
 
@@ -888,12 +623,9 @@
           <span class="price">$5 · Tasa BCV</span>
           <span class="price-sub" id="hero-bs-equiv">Equivalente: Bs 4.698,78 · Pago único</span>
         </div>
-        <button class="btn" type="button" id="btn-ir-pago">
-          Quiero el PDF · Ir a Pago Móvil
-        </button>
+        <button class="btn" type="button" id="btn-ir-pago">Pedir PDF · Ir a Pago Móvil</button>
       </div>
 
-      <!-- Barra desplegable al hacer clic para información adicional -->
       <div class="drawer-bar" id="drawer-bar">
         <button class="drawer-trigger" type="button" aria-expanded="false" id="drawer-trigger">
           <span>Ver calculadora BCV, qué incluye y atajos</span>
@@ -906,22 +638,14 @@
 
               <div class="info-mini">
                 <strong>Antes vs. con la guía</strong>
-                Pasas de tener ideas sueltas y dudas con la IA a contar con una estructura clara, ejemplos prácticos y un flujo ordenado de cobro y envío al correo.
-              </div>
-
-              <div class="info-mini">
-                <strong>Qué te llevas y qué te ahorras</strong>
-                Evitas semanas probando a ciegas; incluye guía de estructura, pautas para pedirle a la IA con naturalidad y lista de revisión antes de publicar.
+                Pasas de tener ideas sueltas a contar con una estructura clara, ejemplos prácticos y un flujo ordenado de cobro y envío al correo.
               </div>
 
               <div class="calc-box">
                 <div class="calc-top">
                   <span>Calculadora a $5 por PDF (cortes 9:00 a. m., 1:00 p. m. y 4:00 p. m.):</span>
-                  <button class="refresh-btn" type="button" id="btn-actualizar-tasa">
-                    Actualizar ahora
-                  </button>
+                  <button class="refresh-btn" type="button" id="btn-actualizar-tasa">Actualizar ahora</button>
                 </div>
-
                 <div class="calc-steps" role="group" aria-label="Cantidad de guías">
                   <button class="calc-step active" type="button" data-ventas="1">1</button>
                   <button class="calc-step" type="button" data-ventas="2">2</button>
@@ -929,7 +653,6 @@
                   <button class="calc-step" type="button" data-ventas="4">4</button>
                   <button class="calc-step" type="button" data-ventas="5">5</button>
                 </div>
-
                 <div class="calc-total">
                   <span class="calc-usd" id="calc-usd">$5 USD</span>
                   <span class="calc-bs" id="calc-bs">Bs 4.698,78</span>
@@ -950,55 +673,30 @@
       </div>
     </header>
 
-    <!-- 2. Línea de tiempo visual + Muestra del método -->
-    <section class="section-card" aria-label="Proceso y muestra del método">
+    <section class="section-card" aria-label="Servicios a medida">
       <div>
-        <span class="product-tag">De principio a fin</span>
-        <h2>Qué pasa desde que pagas hasta que tienes tu PDF</h2>
+        <span class="product-tag">Servicios adicionales</span>
+        <h2>Desarrollo bajo alcance definido</h2>
       </div>
-
-      <div class="timeline-list">
-        <div class="timeline-step">
-          <div class="step-num">01</div>
-          <div>
-            <strong>Pagas $5 a tasa BCV y dejas tu correo</strong>
-            <span>Realizas tu Pago Móvil a Bancamiga y registras bien tu correo electrónico junto con la referencia.</span>
-          </div>
+      <div class="services-grid">
+        <div class="service-box">
+          <span class="product-tag">Página web</span>
+          <span class="service-price">$50</span>
+          <p>Landing limpia, secciones clave, formulario/registro a Google Sheets y despliegue en hosting gratuito.</p>
+          <span class="service-note">50% anticipo · Alcance por escrito</span>
         </div>
-        <div class="timeline-step">
-          <div class="step-num">02</div>
-          <div>
-            <strong>Verificación dentro de la jornada activa</strong>
-            <span>Confirmamos tu pago en horario de 7:00 a. m. a 7:00 p. m. (si pagas fuera de jornada, queda guardado para abrir a las 7:00 a. m.).</span>
-          </div>
-        </div>
-        <div class="timeline-step">
-          <div class="step-num">03</div>
-          <div>
-            <strong>Recibes tu PDF directo en tu correo</strong>
-            <span>Una vez aprobado el pago, se dispara el envío automático con el archivo listo para descargar y aplicar.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="sample-box">
-        <div>
-          <span class="product-tag">Muestra de cómo se piensa por dentro</span>
-          <p class="subtitle">Así ordenas cualquier producto digital sencillo siguiendo la guía:</p>
-        </div>
-        <div class="sample-flow">
-          <div class="sample-node"><strong>1. Tema concreto:</strong> eliges un problema real que alguien quiera resolver hoy sin complicaciones.</div>
-          <div class="sample-node"><strong>2. Estructura con IA:</strong> usas instrucciones claras para armar el índice y redactar con lenguaje humano.</div>
-          <div class="sample-node"><strong>3. Página limpia y transparente:</strong> explicas qué incluye, cuánto cuesta y cómo se entrega sin rodeos.</div>
-          <div class="sample-node"><strong>4. Cobro y envío al correo:</strong> dejas conectado el registro del pedido con el envío automático tras confirmar.</div>
+        <div class="service-box">
+          <span class="product-tag">App / MVP</span>
+          <span class="service-price">$150</span>
+          <p>Aplicación web o prototipo funcional con flujos principales, base de datos simple y 2 rondas de ajuste.</p>
+          <span class="service-note">50% anticipo · Cronograma acordado</span>
         </div>
       </div>
     </section>
 
-    <!-- 3. Sección de Pago Móvil -->
     <section class="section-card payment-section" id="seccion-pago-movil" aria-label="Datos de Pago Móvil">
       <div>
-        <span class="product-tag">Paso de pago</span>
+        <span class="product-tag">Pedido con comprobante obligatorio</span>
         <h2>Pago Móvil · Ramos Digital ($5 tasa BCV)</h2>
       </div>
 
@@ -1009,49 +707,40 @@
           <div>Cédula: <strong>33.535.222</strong></div>
           <div>Monto por PDF: <strong>$5 a tasa BCV</strong> (<span id="pm-bs">Bs 4.698,78</span>)</div>
         </div>
-
         <div class="copy-row">
-          <button class="btn-secondary" type="button" id="btn-copiar-pm">
-            Copiar datos de Pago Móvil
-          </button>
+          <button class="btn-secondary" type="button" id="btn-copiar-pm">Copiar datos de Pago Móvil</button>
           <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
         </div>
       </div>
 
-      <div class="field-group">
+      <form class="field-group" id="form-pedido" novalidate>
         <div>
-          <label for="correo-comprador">Correo electrónico para recibir tu PDF (revísalo bien)</label>
-          <input id="correo-comprador" type="email" placeholder="tunombre@correo.com" />
+          <label for="correo-comprador">Correo electrónico para recibir tu PDF</label>
+          <input id="correo-comprador" type="email" required placeholder="tunombre@correo.com" />
         </div>
         <div>
           <label for="ref-comprobante">Número de referencia del Pago Móvil</label>
-          <input id="ref-comprobante" type="text" placeholder="Ej. Ref. 001234" />
+          <input id="ref-comprobante" type="text" required placeholder="Ej. 00123456" />
         </div>
         <div>
-          <label for="archivo-comprobante">Captura o comprobante (opcional)</label>
-          <input id="archivo-comprobante" type="file" accept="image/*,.pdf" />
+          <label for="archivo-comprobante">Comprobante o capture de pago (obligatorio · máx. 5 MB)</label>
+          <input id="archivo-comprobante" type="file" required accept="image/*,application/pdf" />
+          <div class="file-preview" id="file-preview"></div>
         </div>
-        <button class="btn" type="button" id="btn-revisar-pedido">
-          Revisar datos de mi pedido
-        </button>
-        <button class="btn-secondary" type="button" id="btn-enviar-pedido" style="width: 100%; padding: 14px 20px;">
-          Registrar pedido para verificación
-        </button>
-      </div>
+        <div>
+          <label for="codigo-referido">Código de referido (opcional · validación manual)</label>
+          <input id="codigo-referido" type="text" placeholder="Ej. REF-JOTTA" />
+        </div>
+        <button class="btn" type="submit" id="btn-enviar-pedido">Registrar pedido para verificación</button>
+      </form>
 
-      <div class="preview-status" id="preview-status"></div>
-
-      <div class="status-pill-row">
-        <span><strong>Estado del flujo:</strong> Conectado a Google Sheets y Apps Script</span>
-        <span><strong>Siguiente paso:</strong> Probar pedido y enviar en ENVIAR</span>
-      </div>
+      <div class="preview-status" id="preview-status" aria-live="polite"></div>
 
       <div class="transparency-note">
-        <strong>Horario de verificación:</strong> de <strong>7:00 a. m. a 7:00 p. m.</strong> La página está abierta las 24 horas; una vez confirmado el pago, se envía al correo indicado.
+        <strong>Verificación real:</strong> el comprobante es obligatorio para registrar el pedido como <strong>PENDIENTE</strong>. La confirmación de Pago Móvil se revisa en jornada de <strong>7:00 a. m. a 7:00 p. m.</strong> antes de liberar el PDF.
       </div>
     </section>
 
-    <!-- 4. Preguntas debajo, alternando derecha e izquierda -->
     <div class="qa-stack">
       <section class="qa-section align-right" id="sec-quienes" aria-label="Quiénes somos">
         <button class="qa-trigger" type="button" aria-expanded="false">
@@ -1198,89 +887,34 @@
     </div>
   </main>
 
-  <button class="back-top" type="button" id="back-top" aria-label="Volver arriba">
-    ↑ Arriba
-  </button>
+  <button class="back-top" type="button" id="back-top" aria-label="Volver arriba">↑ Arriba</button>
 
   <script>
-    // Saludo según la hora del día
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvTV1_FT-bPJCzitYdmoZBcwrjTtwaBOhukpKjk1B_D5KHWs23zYFFaAU5LJhFe8ikQw/exec";
+    const MAX_FILE_BYTES = 5 * 1024 * 1024;
+
     const saludoEl = document.getElementById("saludo-hora");
     const hora = new Date().getHours();
     let saludoTexto = "Buenas noches · Qué bueno que pases por Ramos Digital.";
-    if (hora >= 5 && hora < 12) {
-      saludoTexto = "¡Buenos días! Qué bueno empezar con calma en Ramos Digital.";
-    } else if (hora >= 12 && hora < 19) {
-      saludoTexto = "¡Buenas tardes! Revisa con tranquilidad cómo funciona Ramos Digital.";
-    }
+    if (hora >= 5 && hora < 12) saludoTexto = "¡Buenos días! Qué bueno empezar con calma en Ramos Digital.";
+    else if (hora >= 12 && hora < 19) saludoTexto = "¡Buenas tardes! Revisa con tranquilidad cómo funciona Ramos Digital.";
     saludoEl.textContent = saludoTexto;
 
-    // Versículos bíblicos automáticos que rotan cada hora sin repetirse en horas consecutivas
     const VERSICULOS_HORA = [
       { ref: "Proverbios 16:3", texto: "Pon en manos de Dios cada plan que emprendas y tus esfuerzos hallarán dirección firme." },
       { ref: "Salmos 37:5", texto: "Confía tu camino a Dios, apoya en Él tus decisiones y verás cómo obra con justicia." },
       { ref: "Josué 1:9", texto: "Mantente firme y con buen ánimo; no temas ni te desanimes, porque Dios camina contigo donde vayas." },
-      { ref: "Proverbios 3:5-6", texto: "Confía de todo corazón y no te apoyes solo en tu propio juicio; reconócelo en tus pasos y Él enderezará tus sendas." },
-      { ref: "Isaías 41:10", texto: "No tengas miedo, que yo estoy contigo; no te angusties, que yo te sostengo y te doy fuerza." },
-      { ref: "Filipenses 4:13", texto: "En todo puedo encontrar fortaleza gracias a Aquel que me da aliento y capacidad." },
-      { ref: "Mateo 6:33", texto: "Busca primero su reino y su justicia, y lo demás vendrá por añadidura en su tiempo." },
-      { ref: "Salmos 90:17", texto: "Que la gracia de Dios nos acompañe y afirme la obra de nuestras manos." },
-      { ref: "Proverbios 21:5", texto: "Los planes bien pensados y el trabajo constante conducen a buenos frutos; las prisas sin orden solo traen carencia." },
-      { ref: "Eclesiastés 3:1", texto: "Cada cosa tiene su momento y todo lo que se hace bajo el cielo tiene su tiempo apropiado." },
-      { ref: "Colosenses 3:23", texto: "Haz todo lo que hagas de buena gana, como quien sirve con integridad y propósito." },
-      { ref: "Santiago 1:5", texto: "Si a alguno le falta sabiduría, pídala con confianza a Dios, que da con generosidad y sin reproche." },
-      { ref: "Jeremías 29:11", texto: "Conozco los planes que tengo para ti: planes de bien y no de mal, para darte futuro y esperanza." },
-      { ref: "Salmos 23:1", texto: "Dios es mi pastor; nada esencial me faltará mientras camino bajo su cuidado." },
-      { ref: "Romanos 12:12", texto: "Alégrense en la esperanza, sean constantes en la prueba y perseveren en la oración." },
-      { ref: "Proverbios 11:25", texto: "El alma generosa prosperará, y quien ayuda a otros también será fortalecido." },
-      { ref: "Gálatas 6:9", texto: "No nos cansemos de hacer el bien, porque a su debido tiempo cosecharemos si no nos rendimos." },
-      { ref: "Salmos 119:105", texto: "Tu palabra es lámpara para mis pasos y luz que aclara mi sendero." }
+      { ref: "Proverbios 21:5", texto: "Los planes bien pensados y el trabajo constante conducen a buenos frutos." }
     ];
-
-    const verseRefEl = document.getElementById("verse-ref");
-    const verseTextEl = document.getElementById("verse-text");
-
-    function obtenerHoraVenezuela() {
-      const partes = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "America/Caracas",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false
-      }).formatToParts(new Date());
-
-      const mapa = {};
-      for (const p of partes) {
-        if (p.type !== "literal") mapa[p.type] = p.value;
-      }
-
-      return {
-        fechaStr: `${mapa.year}-${mapa.month}-${mapa.day}`,
-        horaNum: Number(mapa.hour),
-        minNum: Number(mapa.minute),
-        horaTexto: `${mapa.hour}:${mapa.minute} VE`
-      };
-    }
 
     function actualizarVersiculoPorHora() {
       const ahora = new Date();
-      const inicioAno = new Date(ahora.getFullYear(), 0, 0);
-      const diaDelAno = Math.floor((ahora - inicioAno) / 86400000);
-      const horaActual = ahora.getHours();
-
-      const semilla = diaDelAno * 24 + horaActual;
-      const indice = ((semilla * 7) + (diaDelAno % VERSICULOS_HORA.length)) % VERSICULOS_HORA.length;
-      const elegido = VERSICULOS_HORA[indice];
-
-      verseRefEl.textContent = elegido.ref;
-      verseTextEl.textContent = elegido.texto;
+      const idx = (ahora.getFullYear() * 24 + ahora.getHours()) % VERSICULOS_HORA.length;
+      document.getElementById("verse-ref").textContent = VERSICULOS_HORA[idx].ref;
+      document.getElementById("verse-text").textContent = VERSICULOS_HORA[idx].texto;
     }
-
     actualizarVersiculoPorHora();
-    setInterval(actualizarVersiculoPorHora, 30000);
 
-    // Barra desplegable al hacer clic
     const drawerBar = document.getElementById("drawer-bar");
     const drawerTrigger = document.getElementById("drawer-trigger");
     drawerTrigger.addEventListener("click", () => {
@@ -1289,161 +923,107 @@
       drawerTrigger.setAttribute("aria-expanded", String(!abierto));
     });
 
-    // Bajar automáticamente a Pago Móvil al tocar el botón principal
-    const btnIrPago = document.getElementById("btn-ir-pago");
-    const seccionPago = document.getElementById("seccion-pago-movil");
-    btnIrPago.addEventListener("click", () => {
-      seccionPago.scrollIntoView({ behavior: "smooth", block: "start" });
-      seccionPago.classList.add("highlight");
-      setTimeout(() => seccionPago.classList.remove("highlight"), 1400);
-    });
-
-    // Tasa BCV con cortes automáticos a las 9:00 a. m., 1:00 p. m. y 4:00 p. m. (hora Venezuela)
     const STORAGE_KEY_RATE = "ramos_digital_tasa_bcv";
     const STORAGE_KEY_SLOT = "ramos_digital_ultimo_corte";
     let tasaActual = Number(localStorage.getItem(STORAGE_KEY_RATE)) || 939.7554;
     let cantidadGuias = 1;
 
-    const topbarTasa = document.getElementById("topbar-tasa");
-    const heroBsEquiv = document.getElementById("hero-bs-equiv");
-    const pmBs = document.getElementById("pm-bs");
-    const calcUsd = document.getElementById("calc-usd");
-    const calcBs = document.getElementById("calc-bs");
-    const rateStatus = document.getElementById("rate-status");
-    const steps = document.querySelectorAll(".calc-step");
-
     function formatearBs(valor) {
-      return "Bs " + valor.toLocaleString("es-VE", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
+      return "Bs " + valor.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function renderizarPrecios() {
       const unitarioBs = 5 * tasaActual;
-      const totalBs = cantidadGuias * 5 * tasaActual;
-
-      topbarTasa.textContent = "BCV: " + formatearBs(tasaActual) + " / $";
-      heroBsEquiv.textContent = "Equivalente: " + formatearBs(unitarioBs) + " · Pago único";
-      pmBs.textContent = formatearBs(unitarioBs);
-      calcUsd.textContent = "$" + (cantidadGuias * 5) + " USD";
-      calcBs.textContent = formatearBs(totalBs);
+      const totalBs = cantidadGuias * unitarioBs;
+      document.getElementById("topbar-tasa").textContent = "BCV: " + formatearBs(tasaActual) + " / $";
+      document.getElementById("hero-bs-equiv").textContent = "Equivalente: " + formatearBs(unitarioBs) + " · Pago único";
+      document.getElementById("pm-bs").textContent = formatearBs(unitarioBs);
+      document.getElementById("calc-usd").textContent = "$" + (cantidadGuias * 5) + " USD";
+      document.getElementById("calc-bs").textContent = formatearBs(totalBs);
     }
 
     function obtenerVentanaVenezuelaActual() {
-      const { fechaStr, horaNum, minNum, horaTexto } = obtenerHoraVenezuela();
-      const minutosDelDia = horaNum * 60 + minNum;
-
-      let corteActivo = `${fechaStr}-pre0900`;
-      if (minutosDelDia >= 960) {
-        corteActivo = `${fechaStr}-1600`;
-      } else if (minutosDelDia >= 780) {
-        corteActivo = `${fechaStr}-1300`;
-      } else if (minutosDelDia >= 540) {
-        corteActivo = `${fechaStr}-0900`;
-      }
-
-      return { corteActivo, horaTexto };
+      const partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Caracas",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      }).formatToParts(new Date());
+      const m = {};
+      for (const p of partes) if (p.type !== "literal") m[p.type] = p.value;
+      const mins = Number(m.hour) * 60 + Number(m.minute);
+      let corte = `${m.year}-${m.month}-${m.day}-pre0900`;
+      if (mins >= 960) corte = `${m.year}-${m.month}-${m.day}-1600`;
+      else if (mins >= 780) corte = `${m.year}-${m.month}-${m.day}-1300`;
+      else if (mins >= 540) corte = `${m.year}-${m.month}-${m.day}-0900`;
+      return { corte, horaTexto: `${m.hour}:${m.minute} VE` };
     }
 
     async function consultarTasaBCV(forzar = false) {
-      const { corteActivo, horaTexto } = obtenerVentanaVenezuelaActual();
-      const ultimoCorteGuardado = localStorage.getItem(STORAGE_KEY_SLOT);
-
-      if (!forzar && corteActivo.endsWith("pre0900") && ultimoCorteGuardado === corteActivo) {
+      const { corte, horaTexto } = obtenerVentanaVenezuelaActual();
+      const statusEl = document.getElementById("rate-status");
+      if (!forzar && corte.endsWith("pre0900") && localStorage.getItem(STORAGE_KEY_SLOT) === corte) {
         renderizarPrecios();
-        rateStatus.textContent = `Tasa vigente (${tasaActual.toFixed(4)} Bs/$) · Próximo corte automático a las 9:00 a. m. (${horaTexto})`;
+        statusEl.textContent = `Tasa vigente (${tasaActual.toFixed(4)} Bs/$) · Corte 9:00 a. m. (${horaTexto})`;
         return;
       }
-
-      rateStatus.textContent = `Actualizando tasa BCV (${horaTexto})...`;
+      statusEl.textContent = `Actualizando tasa BCV (${horaTexto})...`;
       const endpoints = [
         "https://ve.dolarapi.com/v1/dolares/oficial",
         "https://pydolarve.org/api/v1/dollar?page=bcv"
       ];
-
       for (const url of endpoints) {
         try {
           const resp = await fetch(url, { cache: "no-store" });
           if (!resp.ok) continue;
           const data = await resp.json();
-
-          let nuevaTasa = null;
-          if (typeof data?.promedio === "number") {
-            nuevaTasa = data.promedio;
-          } else if (typeof data?.monitors?.usd?.price === "number") {
-            nuevaTasa = data.monitors.usd.price;
-          }
-
-          if (nuevaTasa && nuevaTasa > 0) {
-            tasaActual = nuevaTasa;
+          const nueva = typeof data?.promedio === "number" ? data.promedio : data?.monitors?.usd?.price;
+          if (typeof nueva === "number" && nueva > 0) {
+            tasaActual = nueva;
             localStorage.setItem(STORAGE_KEY_RATE, String(tasaActual));
-            localStorage.setItem(STORAGE_KEY_SLOT, corteActivo);
+            localStorage.setItem(STORAGE_KEY_SLOT, corte);
             renderizarPrecios();
-            rateStatus.textContent = `Tasa actualizada (${tasaActual.toFixed(4)} Bs/$) · Cortes: 9:00 a. m., 1:00 p. m. y 4:00 p. m. (${horaTexto})`;
+            statusEl.textContent = `Tasa actualizada (${tasaActual.toFixed(4)} Bs/$) · Cortes 9 a. m., 1 p. m. y 4 p. m. (${horaTexto})`;
             return;
           }
-        } catch (err) {
-          // Intenta la siguiente fuente o mantiene el valor guardado
-        }
+        } catch (e) {}
       }
-
       renderizarPrecios();
-      rateStatus.textContent = `Tasa activa: ${tasaActual.toFixed(4)} Bs/$ · Programada para las 9:00 a. m., 1:00 p. m. y 4:00 p. m. (${horaTexto})`;
+      statusEl.textContent = `Tasa activa: ${tasaActual.toFixed(4)} Bs/$ · Programada 9 a. m., 1 p. m. y 4 p. m. (${horaTexto})`;
     }
 
-    function vigilarCortesHorarios() {
-      const { corteActivo } = obtenerVentanaVenezuelaActual();
-      const ultimoCorte = localStorage.getItem(STORAGE_KEY_SLOT);
-      if (!corteActivo.endsWith("pre0900") && corteActivo !== ultimoCorte) {
-        consultarTasaBCV(true);
-      }
-    }
-
-    steps.forEach((step) => {
+    document.querySelectorAll(".calc-step").forEach((step) => {
       step.addEventListener("click", () => {
         cantidadGuias = Number(step.dataset.ventas || 1);
-        steps.forEach((s) => s.classList.remove("active"));
+        document.querySelectorAll(".calc-step").forEach((s) => s.classList.remove("active"));
         step.classList.add("active");
         renderizarPrecios();
       });
     });
-
     document.getElementById("btn-actualizar-tasa").addEventListener("click", () => consultarTasaBCV(true));
     renderizarPrecios();
     consultarTasaBCV(false);
-    setInterval(vigilarCortesHorarios, 30000);
 
-    // Botón rápido de copiar datos de Pago Móvil en formato exacto
-    const btnCopiarPm = document.getElementById("btn-copiar-pm");
-    const copyFeedback = document.getElementById("copy-feedback");
-
-    btnCopiarPm.addEventListener("click", async () => {
-      const montoActual = formatearBs(5 * tasaActual);
-      const textoCopiar =
-        `BANCO: BANCAMIGA\nCEDULA:33.535.222\nTELEFONO: 0416-1509914\nMONTO: ${montoActual}`;
-
-      try {
-        await navigator.clipboard.writeText(textoCopiar);
-        copyFeedback.textContent = "Datos copiados al portapapeles";
-      } catch (e) {
-        copyFeedback.textContent = `BANCO: BANCAMIGA · CEDULA:33.535.222 · TELEFONO: 0416-1509914 · MONTO: ${montoActual}`;
-      }
-      setTimeout(() => {
-        copyFeedback.textContent = "";
-      }, 3000);
+    document.getElementById("btn-ir-pago").addEventListener("click", () => {
+      const sec = document.getElementById("seccion-pago-movil");
+      sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      sec.classList.add("highlight");
+      setTimeout(() => sec.classList.remove("highlight"), 1400);
     });
 
-    // Preguntas desplegables en llave hacia abajo
-    function abrirSeccion(seccion) {
-      if (!seccion) return;
-      const trigger = seccion.querySelector(".qa-trigger");
-      seccion.classList.add("open");
-      if (trigger) trigger.setAttribute("aria-expanded", "true");
-    }
+    document.getElementById("btn-copiar-pm").addEventListener("click", async () => {
+      const montoActual = formatearBs(5 * tasaActual);
+      const texto = `BANCO: BANCAMIGA\nCEDULA:33.535.222\nTELEFONO: 0416-1509914\nMONTO: ${montoActual}`;
+      const feedback = document.getElementById("copy-feedback");
+      try {
+        await navigator.clipboard.writeText(texto);
+        feedback.textContent = "Datos copiados al portapapeles";
+      } catch (e) {
+        feedback.textContent = texto;
+      }
+      setTimeout(() => { feedback.textContent = ""; }, 3000);
+    });
 
-    const secciones = document.querySelectorAll(".qa-section");
-    secciones.forEach((seccion) => {
+    document.querySelectorAll(".qa-section").forEach((seccion) => {
       const trigger = seccion.querySelector(".qa-trigger");
       trigger.addEventListener("click", () => {
         const estaAbierto = seccion.classList.contains("open");
@@ -1454,61 +1034,64 @@
 
     document.querySelectorAll(".intent-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
-        const targetId = chip.dataset.target;
-        const targetSec = document.getElementById(targetId);
-        if (targetSec) {
-          abrirSeccion(targetSec);
-          targetSec.scrollIntoView({ behavior: "smooth", block: "center" });
+        const sec = document.getElementById(chip.dataset.target);
+        if (sec) {
+          sec.classList.add("open");
+          sec.querySelector(".qa-trigger")?.setAttribute("aria-expanded", "true");
+          sec.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       });
     });
 
-    // Revisión previa del pedido en Pago Móvil
-    const btnRevisarPedido = document.getElementById("btn-revisar-pedido");
-    const previewStatus = document.getElementById("preview-status");
+    const inputArchivo = document.getElementById("archivo-comprobante");
+    const filePreview = document.getElementById("file-preview");
+    let archivoValido = null;
 
-    btnRevisarPedido.addEventListener("click", () => {
-      const correo = document.getElementById("correo-comprador").value.trim();
-      const ref = document.getElementById("ref-comprobante").value.trim();
-      const archivo = document.getElementById("archivo-comprobante").files[0];
-
-      if (!correo) {
-        previewStatus.textContent = "Escribe tu correo electrónico para revisar dónde llegará tu PDF.";
+    inputArchivo.addEventListener("change", () => {
+      const file = inputArchivo.files[0];
+      filePreview.innerHTML = "";
+      archivoValido = null;
+      if (!file) return;
+      if (file.size > MAX_FILE_BYTES) {
+        filePreview.textContent = "El comprobante supera los 5 MB. Sube una versión más liviana.";
+        inputArchivo.value = "";
         return;
       }
-
-      previewStatus.textContent =
-        "Pedido listo para revisar · Correo: " +
-        correo +
-        " · Pago Móvil Bancamiga ($5 / " +
-        formatearBs(5 * tasaActual) +
-        ")" +
-        (ref ? " · Ref: " + ref : "") +
-        (archivo ? " · Archivo: " + archivo.name : "") +
-        " · Jornada: 7:00 a. m. a 7:00 p. m.";
+      archivoValido = file;
+      filePreview.textContent = `Archivo listo: ${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+      if (file.type.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.alt = "Vista previa del comprobante";
+        filePreview.appendChild(img);
+      }
     });
 
-    // Envío del pedido a Google Apps Script (queda como PENDIENTE en Google Sheets)
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvTV1_FT-bPJCzitYdmoZBcwrjTtwaBOhukpKjk1B_D5KHWs23zYFFaAU5LJhFe8ikQw/exec";
-    const btnEnviarPedido = document.getElementById("btn-enviar-pedido");
+    const formPedido = document.getElementById("form-pedido");
+    const btnEnviar = document.getElementById("btn-enviar-pedido");
+    const previewStatus = document.getElementById("preview-status");
 
-    btnEnviarPedido.addEventListener("click", async () => {
+    formPedido.addEventListener("submit", async (e) => {
+      e.preventDefault();
       const correo = document.getElementById("correo-comprador").value.trim();
       const ref = document.getElementById("ref-comprobante").value.trim();
-      const archivo = document.getElementById("archivo-comprobante").files[0];
+      const referido = document.getElementById("codigo-referido").value.trim().toUpperCase();
 
       if (!correo || !correo.includes("@")) {
-        previewStatus.textContent = "Por favor escribe un correo electrónico válido para enviarte el PDF.";
+        previewStatus.textContent = "Escribe un correo electrónico válido para recibir tu PDF.";
         return;
       }
-
       if (!ref) {
-        previewStatus.textContent = "Ingresa el número de referencia del Pago Móvil antes de registrar.";
+        previewStatus.textContent = "Ingresa el número de referencia del Pago Móvil.";
+        return;
+      }
+      if (!archivoValido) {
+        previewStatus.textContent = "El comprobante o capture de pago es obligatorio para registrar el pedido.";
         return;
       }
 
-      btnEnviarPedido.disabled = true;
-      previewStatus.textContent = "Registrando tu pedido...";
+      btnEnviar.disabled = true;
+      previewStatus.textContent = "Registrando tu pedido con comprobante...";
 
       try {
         await fetch(APPS_SCRIPT_URL, {
@@ -1518,43 +1101,35 @@
           body: JSON.stringify({
             correo,
             referencia: ref,
+            referido: referido || "Ninguno",
             montoBs: formatearBs(5 * tasaActual),
-            nombreArchivo: archivo ? archivo.name : "No adjunto"
+            nombreArchivo: archivoValido.name,
+            tipoArchivo: archivoValido.type
           })
         });
-
         previewStatus.textContent =
-          "Pedido registrado como PENDIENTE para " +
-          correo +
-          " (Ref: " +
-          ref +
-          "). Te llegará el PDF al correo en cuanto se confirme el pago.";
-      } catch (error) {
-        previewStatus.textContent = "No se pudo registrar el pedido en este momento. Intenta de nuevo.";
+          `Pedido registrado como PENDIENTE para ${correo} (Ref: ${ref}, Comprobante: ${archivoValido.name}` +
+          (referido ? `, Referido: ${referido}` : "") +
+          `). Recibirás el PDF al confirmarse el pago.`;
+        formPedido.reset();
+        filePreview.innerHTML = "";
+        archivoValido = null;
+      } catch (err) {
+        previewStatus.textContent = "No se pudo registrar el pedido. Intenta de nuevo.";
       } finally {
-        btnEnviarPedido.disabled = false;
+        btnEnviar.disabled = false;
       }
     });
 
-    // Progreso y botón volver arriba
     const scrollFill = document.getElementById("scroll-fill");
     const backTop = document.getElementById("back-top");
-
     window.addEventListener("scroll", () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       scrollFill.style.width = pct + "%";
-
-      if (window.scrollY > 360) {
-        backTop.classList.add("visible");
-      } else {
-        backTop.classList.remove("visible");
-      }
+      backTop.classList.toggle("visible", window.scrollY > 360);
     });
-
-    backTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    backTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   </script>
 </body>
 </html>
